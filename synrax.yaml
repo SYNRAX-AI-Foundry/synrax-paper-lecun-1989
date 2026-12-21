@@ -1,0 +1,21 @@
+format: synrax.project/v1
+id: org.example.project-starter
+version: "1.0.0"
+name: SYNRAX Project Starter
+profile: blueprint
+settings:
+  samples: false
+  density: comfortable
+requirements:
+  tools: []
+  datasets: []
+  runtimes: []
+plugins: []
+files:
+  - README.md
+  - LICENSE
+  - docs/guide.md
+  - assets/README.md
+  - data/README.md
+  - workflows/README.md
+  - outputs/README.md
