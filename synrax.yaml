@@ -1,7 +1,7 @@
 format: synrax.project/v1
-id: org.example.project-starter
+id: org.synrax.lecun-1989
 version: "1.0.0"
-name: SYNRAX Project Starter
+name: Digit recognition · Le Cun 1989
 profile: blueprint
 settings:
   samples: false
@@ -14,8 +14,14 @@ plugins: []
 files:
   - README.md
   - LICENSE
+  - lesson.json
+  - lesson-requirements.json
+  - dataset.json
+  - report-template.md
   - docs/guide.md
   - assets/README.md
   - data/README.md
   - workflows/README.md
   - outputs/README.md
+  - outputs/reference.json
+  - assets/network.md
