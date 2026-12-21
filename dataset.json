@@ -1,0 +1,41 @@
+{
+  "format": "synrax.generated-digits/v1",
+  "labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "limitations": "Both populations use generated glyphs. Distortion stands in for handwriting. No USPS images or historical fonts are included.",
+  "recipe": {
+    "algorithm": "dba92d1d71da4a1119c5813d8e4efd553bf8e9c57a784b3cba442ebcab5d9a81",
+    "counts": [
+      1200,
+      200,
+      300
+    ],
+    "renderer": "Pillow 11.3.0 / FreeType 2.13.3",
+    "rows": {
+      "test": "e0c3607556ab6628595e1c72277b56798e2f0075786eb06cfbdb3bfba7ba7331",
+      "train": "73164b34d6808896a51ee51de203736999e06013f4ed34477ef4638ae79470cf",
+      "validation": "0ba09fd7d3e8c82b8b7e747bd7caaecbfefe0de47db8763b5237c040797f5667"
+    },
+    "seed": 42
+  },
+  "splits": {
+    "errors": "cbe0baefb17aa3fe4a6d19786bf19b46f3ec6084840db25365debb2d167ceedb",
+    "handwritten": "b6b49c1ce49e250318a1f15ac2da800c740a8db553223e77f77a680a0637da5f",
+    "printed": "57fc2224264510f4c59a9e23e43d5ba0890a1b2690dbefc113cc485b65f90978",
+    "test": "e0c3607556ab6628595e1c72277b56798e2f0075786eb06cfbdb3bfba7ba7331",
+    "train": "73164b34d6808896a51ee51de203736999e06013f4ed34477ef4638ae79470cf",
+    "validation": "0ba09fd7d3e8c82b8b7e747bd7caaecbfefe0de47db8763b5237c040797f5667"
+  },
+  "status": "substituted",
+  "transform": "Pillow BOX to 16x16 then pad with -1 to 28x28"
+}

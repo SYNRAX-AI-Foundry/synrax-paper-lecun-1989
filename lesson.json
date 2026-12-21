@@ -1,0 +1,442 @@
+{
+  "authors": "Le Cun, Boser, Denker, Henderson, Howard, Hubbard and Jackel, 1989",
+  "batch": 64,
+  "difference": "Both populations use generated glyphs. Distortion stands in for handwriting. No USPS images or historical fonts are included.",
+  "epochs": 30,
+  "guide": {
+    "format": "synrax.guide/v1",
+    "steps": [
+      {
+        "body": "Predict how many training mistakes it will make. Run the experiment below. Each pass lets the network adjust its weights. Compare its final training error and mean squared error with the paper.",
+        "id": "e01",
+        "objective": "Can the network learn the patterns?",
+        "title": "Train the network"
+      },
+      {
+        "body": "Compare training and test errors. The paper used 2,707 test digits. We use 300 generated examples. The error rate counts wrong guesses. Mean squared error also measures how far each output is from its target.",
+        "choices": [
+          "The training set",
+          "The test set"
+        ],
+        "correct": 1,
+        "explanation": "Learning from the final test would make it less useful as a check.",
+        "hint": "Keep some examples for an independent check.",
+        "id": "e02",
+        "objective": "How well does the model handle new examples?",
+        "question": "Which group should stay untouched during training?",
+        "title": "Test unseen digits"
+      },
+      {
+        "body": "The authors reported zero errors on 700 printed digits in unfamiliar fonts. Our printed subset uses another set of transformations of the same base font. It cannot test generalization to unfamiliar fonts.",
+        "id": "e03",
+        "objective": "Does the model read printed digits?",
+        "title": "Inspect printed digits"
+      },
+      {
+        "body": "Accept a digit only if the highest score is high enough, the next score is low enough and their gap is large enough. We choose thresholds on validation examples. The authors chose them on the test set.",
+        "equation": "Coverage = accepted examples ÷ all examples",
+        "glossary": {
+          "Rejection": "Sending an uncertain prediction for review instead of guessing."
+        },
+        "id": "e04",
+        "objective": "What happens when the network can ask for help?",
+        "title": "Reject uncertain guesses"
+      },
+      {
+        "body": "Compare the handwritten subset with the whole test. These are distorted printed glyphs standing in for handwriting. Check the error among accepted examples before comparing rejection rates.",
+        "id": "e05",
+        "objective": "Does rejection work the same way on distorted digits?",
+        "title": "Compare populations"
+      },
+      {
+        "body": "Read the confusion matrix. Rows are the given digits and columns are the guesses. A wrong guess alone cannot prove a label or segmentation problem. The paper reports human judgments. Missing local judgments stay blank.",
+        "id": "e06",
+        "objective": "Which mistakes can you explain?",
+        "title": "Investigate mistakes"
+      },
+      {
+        "body": "The paper used an AT&T DSP-32C. We time normalized inputs on one CPU thread after three warm-ups. The median of nine runs limits the effect of unusually slow trials. No camera or segmentation is included.",
+        "id": "e07",
+        "objective": "Which parts of the system did we time?",
+        "title": "Measure speed"
+      }
+    ]
+  },
+  "kind": "digit-study",
+  "method": "Run once to train and evaluate the network. Explore seven activities using the same saved model.",
+  "optimizer": "adam",
+  "published": "The authors reported 3.4% test error and about 9% rejection at 1% error on handwriting.",
+  "question": "Can a small network read unfamiliar digits?",
+  "rate": 0.003,
+  "seed": 42,
+  "study": {
+    "claims": [
+      {
+        "direction": "minimize",
+        "formula": "100 × wrong predictions / population size",
+        "id": "e01.error",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e01.error",
+        "paper": "lecun",
+        "population": "train",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 1.1
+      },
+      {
+        "direction": "minimize",
+        "formula": "Mean over examples and all ten output scores",
+        "id": "e01.mse",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e01.mse",
+        "paper": "lecun",
+        "population": "train",
+        "tolerance": 0.0,
+        "unit": "squared-score",
+        "upper": null,
+        "value": 0.017
+      },
+      {
+        "direction": "minimize",
+        "formula": "100 × wrong predictions / population size",
+        "id": "e02.error",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e02.error",
+        "paper": "lecun",
+        "population": "test",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 3.4
+      },
+      {
+        "direction": "minimize",
+        "formula": "Mean over examples and all ten output scores",
+        "id": "e02.mse",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e02.mse",
+        "paper": "lecun",
+        "population": "test",
+        "tolerance": 0.0,
+        "unit": "squared-score",
+        "upper": null,
+        "value": 0.024
+      },
+      {
+        "direction": "minimize",
+        "formula": "Count of misclassified printed digits",
+        "id": "e03.wrong",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e03.wrong",
+        "paper": "lecun",
+        "population": "printed",
+        "tolerance": 0.0,
+        "unit": "mistakes",
+        "upper": null,
+        "value": 0.0
+      },
+      {
+        "direction": "minimize",
+        "formula": "100 × wrong accepted / accepted",
+        "id": "e04.error",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e04.error",
+        "paper": "lecun",
+        "population": "test",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 1.0
+      },
+      {
+        "direction": "minimize",
+        "formula": "100 × rejected / population size",
+        "id": "e04.rejection",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e04.rejection",
+        "paper": "lecun",
+        "population": "test",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 5.7
+      },
+      {
+        "direction": "minimize",
+        "formula": "100 × wrong accepted / accepted",
+        "id": "e05.error",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e05.error",
+        "paper": "lecun",
+        "population": "handwritten",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 1.0
+      },
+      {
+        "direction": "minimize",
+        "formula": "100 × rejected / population size",
+        "id": "e05.rejection",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "exact",
+        "location": "Section 5, page 402",
+        "metric": "e05.rejection",
+        "paper": "lecun",
+        "population": "handwritten",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 9.0
+      },
+      {
+        "direction": "minimize",
+        "formula": "Share of errors attributed to segmentation",
+        "id": "e06.segmentation",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "approximate",
+        "location": "Section 5, page 402",
+        "metric": "e06.segmentation",
+        "paper": "lecun",
+        "population": "errors",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 50.0
+      },
+      {
+        "direction": "minimize",
+        "formula": "Share of errors attributed to wrong labels",
+        "id": "e06.label",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "approximate",
+        "location": "Section 5, page 402",
+        "metric": "e06.label",
+        "paper": "lecun",
+        "population": "errors",
+        "tolerance": 0.0,
+        "unit": "percent",
+        "upper": null,
+        "value": 25.0
+      },
+      {
+        "direction": "maximize",
+        "formula": "Normalized digits / inference time",
+        "id": "e07.throughput",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "gt",
+        "location": "Section 5, page 403",
+        "metric": "e07.throughput",
+        "paper": "lecun",
+        "population": "test",
+        "tolerance": 0.0,
+        "unit": "digits-per-second",
+        "upper": null,
+        "value": 30.0
+      },
+      {
+        "direction": "maximize",
+        "formula": "Camera to classification",
+        "id": "e07.camera",
+        "justification": "Context only. Different data, methods and hardware prevent verification.",
+        "kind": "range",
+        "location": "Section 5, page 403",
+        "metric": "e07.camera",
+        "paper": "lecun",
+        "population": "test",
+        "tolerance": 0.0,
+        "unit": "digits-per-second",
+        "upper": 12.0,
+        "value": 10.0
+      }
+    ],
+    "decisions": [
+      {
+        "affects": [
+          "e01"
+        ],
+        "id": "images",
+        "reason": "Both populations use generated glyphs. Distortion stands in for handwriting. No USPS images or historical fonts are included.",
+        "source": "lecun",
+        "status": "substituted"
+      },
+      {
+        "affects": [
+          "e01"
+        ],
+        "id": "optimizer",
+        "reason": "adam, seed 42, tanh and learned averaging replace undocumented training details and the original second-order method.",
+        "source": "lecun",
+        "status": "assumed"
+      },
+      {
+        "affects": [
+          "e04",
+          "e05"
+        ],
+        "id": "thresholds",
+        "reason": "The target is at most 1% error on validation examples. Test error can differ.",
+        "source": "lecun",
+        "status": "assumed"
+      },
+      {
+        "affects": [
+          "e06"
+        ],
+        "id": "annotations",
+        "reason": "No original postal images or author annotations are available.",
+        "source": "lecun",
+        "status": "unavailable"
+      },
+      {
+        "affects": [
+          "e07"
+        ],
+        "id": "hardware",
+        "reason": "This CPU benchmark omits the original camera and DSP.",
+        "source": "lecun",
+        "status": "substituted"
+      }
+    ],
+    "experiments": [
+      {
+        "claims": [
+          "e01.error",
+          "e01.mse"
+        ],
+        "id": "e01",
+        "question": "Can the network learn the patterns?",
+        "requires": []
+      },
+      {
+        "claims": [
+          "e02.error",
+          "e02.mse"
+        ],
+        "id": "e02",
+        "question": "How well does the model handle new examples?",
+        "requires": [
+          "e01"
+        ]
+      },
+      {
+        "claims": [
+          "e03.wrong"
+        ],
+        "id": "e03",
+        "question": "Does the model read printed digits?",
+        "requires": [
+          "e02"
+        ]
+      },
+      {
+        "claims": [
+          "e04.error",
+          "e04.rejection"
+        ],
+        "id": "e04",
+        "question": "What happens when the network can ask for help?",
+        "requires": [
+          "e02"
+        ]
+      },
+      {
+        "claims": [
+          "e05.error",
+          "e05.rejection"
+        ],
+        "id": "e05",
+        "question": "Does rejection work the same way on distorted digits?",
+        "requires": [
+          "e02"
+        ]
+      },
+      {
+        "claims": [
+          "e06.segmentation",
+          "e06.label"
+        ],
+        "id": "e06",
+        "question": "Which mistakes can you explain?",
+        "requires": [
+          "e02"
+        ]
+      },
+      {
+        "claims": [
+          "e07.throughput",
+          "e07.camera"
+        ],
+        "id": "e07",
+        "question": "Which parts of the system did we time?",
+        "requires": [
+          "e01"
+        ]
+      }
+    ],
+    "format": "synrax.study/v1",
+    "id": "lecun-1989",
+    "mode": "guided",
+    "papers": [
+      {
+        "citation": "Le Cun, Boser, Denker, Henderson, Howard, Hubbard and Jackel, 1989",
+        "id": "lecun",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf"
+      }
+    ],
+    "protocol": {
+      "checkpoint": "final",
+      "dataset": "44b7127f23cc99dc7a4eaf75f0ba00886a873426e1582446b0d0a1306f334a21",
+      "providers": {
+        "algorithm": "dba92d1d71da4a1119c5813d8e4efd553bf8e9c57a784b3cba442ebcab5d9a81",
+        "evaluator": "5f150b8558c3f150b438032c025af67704978540c7d41ccf8c70697a4ac272a9"
+      },
+      "seeds": [
+        42
+      ],
+      "settings": {
+        "batch": 64,
+        "epochs": 30,
+        "optimizer": "adam",
+        "rate": 0.003,
+        "seed": 42,
+        "test": 300,
+        "train": 1200,
+        "validation": 200
+      },
+      "splits": {
+        "errors": "cbe0baefb17aa3fe4a6d19786bf19b46f3ec6084840db25365debb2d167ceedb",
+        "handwritten": "b6b49c1ce49e250318a1f15ac2da800c740a8db553223e77f77a680a0637da5f",
+        "printed": "57fc2224264510f4c59a9e23e43d5ba0890a1b2690dbefc113cc485b65f90978",
+        "test": "e0c3607556ab6628595e1c72277b56798e2f0075786eb06cfbdb3bfba7ba7331",
+        "train": "73164b34d6808896a51ee51de203736999e06013f4ed34477ef4638ae79470cf",
+        "validation": "0ba09fd7d3e8c82b8b7e747bd7caaecbfefe0de47db8763b5237c040797f5667"
+      },
+      "stopping": "30 passes",
+      "transform": "Pillow BOX to 16x16 then pad with -1 to 28x28"
+    },
+    "revision": 1
+  },
+  "test": 300,
+  "title": "Handwritten Digit Recognition with a Back-Propagation Network",
+  "train": 1200,
+  "url": "https://proceedings.neurips.cc/paper_files/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf",
+  "validation": 200
+}

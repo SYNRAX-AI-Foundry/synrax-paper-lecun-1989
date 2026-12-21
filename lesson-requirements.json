@@ -1,0 +1,7 @@
+{
+  "algorithm": "dba92d1d71da4a1119c5813d8e4efd553bf8e9c57a784b3cba442ebcab5d9a81",
+  "evaluator": "5f150b8558c3f150b438032c025af67704978540c7d41ccf8c70697a4ac272a9",
+  "format": "synrax.lesson-requirements/v1",
+  "provider": "org.synrax.digit-study",
+  "runtime": "synrax.paper-cpu/v1"
+}
